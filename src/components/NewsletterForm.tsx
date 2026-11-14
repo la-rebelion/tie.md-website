@@ -7,7 +7,7 @@ type NewsletterFormProps = {
 
 type HubSpotState = "idle" | "loading" | "ready" | "error";
 
-export default function NewsletterForm({ onSuccess }: NewsletterFormProps) {
+export default function NewsletterForm({ onSuccess, formClassName }: NewsletterFormProps & { formClassName: string }) {
   const [email, setEmail] = useState("");
   const [showThankYou, setShowThankYou] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -77,7 +77,7 @@ export default function NewsletterForm({ onSuccess }: NewsletterFormProps) {
   return (
     <form
       action="#"
-      className="tie-newsletter-form"
+      className={formClassName}
       method="post"
       name="tie-md-newsletter"
       onSubmit={handleSubmit}
